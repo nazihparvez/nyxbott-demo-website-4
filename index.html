@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Clear Day Opticals (demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+h2{font-size:clamp(34px,6vw,60px);line-height:1.1;margin-bottom:24px}
+iframe{width:100%;height:300px;border:0;margin:16px 0}
+input,select{display:block;width:100%;padding:12px;margin:4px 0 12px;font:inherit;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+.view>*{animation:up .5s cubic-bezier(.34,1.6,.5,1) both}.view>:nth-child(2){animation-delay:.08s}.view>:nth-child(3){animation-delay:.16s}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+#toast{position:fixed;left:16px;right:16px;bottom:96px;max-width:420px;margin:auto;padding:12px;border-radius:12px;background:var(--ink);color:#fff;text-align:center;z-index:9}#toast:empty{display:none}
+footer{padding:32px 0;font-size:14px}footer .row{justify-content:space-between;margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}:root{--ink:#10131a;--pop:#e5262a;--go:#0a8f55}
+body{font:17px/1.55 "Atkinson Hyperlegible",sans-serif;background:#fbfbf8;color:var(--ink)}h1,h2,h3,.chart a,.logo{font-family:"Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;font-weight:800}
+header,main,footer{max-width:1000px;margin:auto;padding:16px 20px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.logo{font-size:28px;text-decoration:none}
+.mini{display:flex;gap:16px;flex-wrap:wrap}.mini a{text-decoration:none;border-bottom:4px solid transparent}.mini a[aria-current]{border-color:var(--pop)}body.home .mini{display:none}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:99px;font:700 16px "Atkinson Hyperlegible",sans-serif;padding:11px 22px;cursor:pointer;text-decoration:none;transition:.3s cubic-bezier(.34,1.8,.5,1)}.btn:hover{translate:0 -3px}.btn:active{scale:.93}.btn[aria-pressed=true]{background:var(--go);border-color:var(--go)}
+.chart{text-align:center;background:#fff;border:2px solid var(--ink);box-shadow:0 30px 60px -30px #0006;max-width:640px;margin:0 auto 20px;padding:24px 8px}
+.chart a{display:block;text-decoration:none;line-height:1.15;letter-spacing:.14em;transition:filter .7s,color .2s,letter-spacing .4s}.chart a:hover,.chart a:focus-visible{color:var(--pop);letter-spacing:.24em;filter:none!important}
+.chart a:nth-child(1){font-size:clamp(56px,14vw,120px)}.chart a:nth-child(2){font-size:clamp(40px,9vw,76px)}.chart a:nth-child(3){font-size:clamp(32px,6.5vw,54px)}.chart a:nth-child(4){font-size:clamp(26px,4.5vw,36px)}
+.chart i{display:block;height:8px;margin:12px 24px 0;background:linear-gradient(90deg,var(--pop) 50%,var(--go) 50%)}
+.blur a:nth-child(1){filter:blur(2px)}.blur a:nth-child(2){filter:blur(3px)}.blur a:nth-child(3),.blur a:nth-child(4){filter:blur(4px)}
+.center{justify-content:center;text-align:center}
+.stage{position:relative;width:100%;overflow:hidden;max-width:420px;margin:0 auto;aspect-ratio:4/5;background:#dfe6ee;border-radius:24px;touch-action:none}
+.stage img,.stage>svg.face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#specs{position:absolute;left:50%;top:44%;width:66%;translate:-50% -50%;cursor:grab;filter:drop-shadow(0 4px 3px #0005)}
+input[type=range],input[type=file]{border:0;background:none;padding:8px 0;accent-color:var(--pop)}
+.dot{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #ccc;cursor:pointer}.dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.card{border:2px solid var(--ink);border-radius:20px;padding:20px;background:#fff;text-align:center}.card svg{width:100%;max-width:220px}
+.scene{display:block;width:100%;border-radius:20px}</style></head><body>
+<header><a class="logo" href="#home" data-name></a><nav class="mini"><a href="#tryon">Try on</a><a href="#frames">Frames</a><a href="#lenses">Lenses</a><a href="#visit">Eye test</a></nav></header>
+<main><section class="view" id="v-home"><nav class="chart blur" id="chart" aria-label="Main"><a href="#tryon">Try on</a><a href="#frames">Frames</a><a href="#lenses">Lenses</a><a href="#visit">Eye test</a><i></i></nav>
+<div class="row center"><button class="btn" id="focus" aria-pressed="false">Put glasses on</button></div><p style="text-align:center;margin-top:12px">Tap a line to go there.</p></section>
+<section class="view" id="v-tryon" hidden><h2>Try them on</h2><div class="two"><div class="stage" id="stage"><svg class="face" viewBox="0 0 400 500" aria-label="Sample face"><path d="M40 500q10-110 160-110t160 110z" fill="#2f5d7c"/><rect x="165" y="320" width="70" height="90" rx="30" fill="#b97d55"/><ellipse cx="200" cy="225" rx="120" ry="145" fill="#cf9268"/><path d="M78 220Q60 50 210 62Q345 70 322 220Q300 120 230 115Q150 160 78 220Z" fill="#231a18"/><g fill="#231a18"><ellipse cx="152" cy="220" rx="11" ry="7"/><ellipse cx="248" cy="220" rx="11" ry="7"/></g><path d="M200 225v55q-8 10-18 4M165 320q35 24 70 0" fill="none" stroke="#7a4630" stroke-width="5" stroke-linecap="round"/></svg><svg id="specs" viewBox="0 0 240 90"></svg></div>
+<div><label>Use your own photo<input type="file" accept="image/*" id="photo"></label><p>Your photo stays on your phone. It is never uploaded. Drag the glasses into place.</p><label>Size<input type="range" id="size" min="35" max="100" value="66"></label><label>Tilt<input type="range" id="tilt" min="-20" max="20" value="0"></label><div class="row" id="shapes"></div><div class="row" id="colours" style="margin:16px 0"></div><button class="btn" id="ask">Ask about this frame</button></div></div></section>
+<section class="view" id="v-frames" hidden><h2>Frames</h2><div class="grid" id="list"></div></section>
+<section class="view" id="v-lenses" hidden><h2>See the difference</h2><svg class="scene" viewBox="0 0 600 300" role="img" aria-label="Night road seen through a lens"><rect width="600" height="300" fill="#16223f"/><path d="M230 300L285 150h30l55 150z" fill="#333a4d"/><path d="M300 170v20M300 215v30M300 265v35" stroke="#fff" stroke-width="5"/><g id="glare" fill="#fff6c2"><circle cx="255" cy="185" r="34" opacity=".35"/><circle cx="345" cy="185" r="34" opacity=".35"/><path d="M175 185h160M265 185h160M255 130v110M345 130v110" stroke="#fff6c2" stroke-width="3" opacity=".6"/></g><g fill="#fff"><circle cx="255" cy="185" r="9"/><circle cx="345" cy="185" r="9"/></g><rect id="tint" width="600" height="300" fill="#3a2410" opacity="0"/></svg>
+<div class="row" style="margin:16px 0"><button class="btn" id="anti" aria-pressed="false">Anti-glare coating</button></div><label>Sunlight (lenses that darken outdoors)<input type="range" id="sun" min="0" max="100" value="0"></label><p>Illustration only. Real lenses vary; ask the optician.</p></section>
+<section class="view" id="v-visit" hidden><h2>Book an eye test</h2><div class="two"><form class="card" id="form" style="text-align:left"><label>Name<input name="who" required></label><label>Date<input type="date" name="date" id="date" required></label><button class="btn">Request on WhatsApp</button></form><div><p data-address></p><p data-hours></p><iframe id="map" title="Map"></iframe><div class="row"><button class="btn" id="call">Call us</button><a class="btn" id="dir" target="_blank" rel="noopener">Directions</a><a class="btn" href="#" data-review>Write a Google review</a></div></div></div></section><section class="view" id="v-privacy" hidden><h2>Privacy</h2><p>This site keeps no database of your details. Anything you type goes into a WhatsApp message that you choose whether to send. Maps and fonts load from Google, which may receive your IP address.</p></section></main><footer><div class="row"><span data-address></span><a href="#" data-review>Review us</a></div>
+<div class="row"><a href="#home">Home</a><a href="#visit">Contact</a><a href="#privacy">Privacy</a></div>
+<div class="row"><span>Optometrist reg. no.: (add number)</span><span>Demo site, sample content</span><a href="https://instagram.com/nyxbott_" target="_blank" rel="noopener">Made by @nyxbott</a></div></footer><div id="toast" role="status"></div>
+<script>const C={name:"Clear Day Opticals",whatsapp:"",review:"",address:"MG Road, Kochi, Kerala",map:"MG Road, Kochi, Kerala",hours:"Mon to Sat, 10 am to 8:30 pm",
+sheetCsv:"", // columns: name,shape,price   shape: round, square, cat or aviator
+frames:[{name:"Harbour",shape:"round",price:1499},{name:"Ledger",shape:"square",price:1799},{name:"Monsoon",shape:"cat",price:2199},{name:"Pilot",shape:"aviator",price:2499}]};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,x="",c="")=>{const e=document.createElement(t);e.textContent=x;e.className=c;return e};
+let tt;const toast=t=>{$("#toast").textContent=t;clearTimeout(tt);tt=setTimeout(()=>$("#toast").textContent="",2600)};
+const wa=m=>C.whatsapp?window.open("https://wa.me/"+C.whatsapp+"?text="+encodeURIComponent(m),"_blank","noopener"):toast("Demo: WhatsApp would open with your request");
+function route(){const h=location.hash.slice(1),id=$("#v-"+h)?h:"home";
+ $$(".view").forEach(v=>v.hidden=v.id!=="v-"+id);
+ $$("nav a").forEach(a=>a.hash==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ if(id==="visit"&&!$("#map").src)$("#map").src="https://www.google.com/maps?output=embed&q="+encodeURIComponent(C.map);scrollTo(0,0)}
+addEventListener("hashchange",route);
+function csv(t){const R=[[]];let c="",q=false;for(let i=0;i<t.length;i++){const x=t[i];
+ if(q){if(x!=='"')c+=x;else if(t[i+1]==='"'){c+='"';i++}else q=false}else if(x==='"')q=true;
+ else if(x===","){R.at(-1).push(c);c=""}else if(x==="\n"){R.at(-1).push(c);c="";R.push([])}else if(x!=="\r")c+=x}
+ R.at(-1).push(c);const [h,...r]=R;return r.map(v=>Object.fromEntries(h.map((k,i)=>[k.trim(),(v[i]||"").trim()])))}
+const sheet=(url,key,need)=>url&&fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{const d=csv(t).filter(x=>x[need]);if(d.length){C[key]=d;render()}}).catch(e=>console.warn("Sheet not loaded",e));
+const num=p=>Number(String(p).replace(/[^\d.]/g,""))||0;
+$$("[data-name]").forEach(e=>e.textContent=C.name);$$("[data-address]").forEach(e=>e.textContent=C.address);$$("[data-hours]").forEach(e=>e.textContent=C.hours);
+$("#dir").href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(C.map);
+$$("[data-review]").forEach(a=>{if(C.review){a.href=C.review;a.target="_blank";a.rel="noopener"}else a.onclick=()=>toast("Demo: your Google review link opens here")});
+$("#call").onclick=()=>C.whatsapp?location.href="tel:+"+C.whatsapp:toast("Demo: phone number goes here");
+
+const lens={round:"M8 45a42 38 0 1 0 84 0a42 38 0 1 0-84 0",square:"M10 16q40-8 84 0q4 30-8 52q-34 10-68 0q-12-20-8-52z",cat:"M4 8q44 14 90 14q4 36-30 52q-44 8-52-24q-2-22-8-42z",aviator:"M12 18q40-10 80 0q6 34-24 58q-20 10-36-4q-24-24-20-54z"};
+let shape="round",colour="#10131a",name="Harbour",x=50,y=44;
+const specs=(s,c)=>`<g fill="#9fd0ff22" stroke="${c}" stroke-width="7" stroke-linejoin="round"><path d="${lens[s]}" transform="translate(12 0)"/><path d="${lens[s]}" transform="translate(228 0) scale(-1 1)"/><path d="M104 34q16-12 32 0M17 25L2 20M223 25l15-5" fill="none"/></g>`;
+function draw(){const g=$("#specs");g.innerHTML=specs(shape,colour);g.style.cssText=`width:${$("#size").value}%;left:${x}%;top:${y}%;rotate:${$("#tilt").value}deg`;
+ $$("#shapes button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===shape));$$(".dot").forEach(b=>b.setAttribute("aria-pressed",b.value===colour))}
+Object.keys(lens).forEach(s=>{const b=el("button",s,"btn");b.onclick=()=>{shape=s;name=C.frames.find(f=>f.shape===s)?.name||s;draw()};$("#shapes").append(b)});
+[["Black","#10131a"],["Tortoise","#8a4b1f"],["Red","#c41e2b"],["Gold","#b8901f"],["Blue","#1f4fa8"]].forEach(([n,c])=>{const b=el("button","","dot");b.value=c;b.style.background=c;b.setAttribute("aria-label",n);b.onclick=()=>{colour=c;draw()};$("#colours").append(b)});
+$("#size").oninput=$("#tilt").oninput=draw;
+const st=$("#stage"),g=$("#specs");let drag=false;
+g.onpointerdown=e=>{drag=true;g.setPointerCapture(e.pointerId)};g.onpointerup=g.onpointercancel=()=>drag=false;
+g.onpointermove=e=>{if(!drag)return;const r=st.getBoundingClientRect();x=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100));y=Math.min(100,Math.max(0,(e.clientY-r.top)/r.height*100));draw()};
+$("#photo").onchange=e=>{const f=e.target.files[0];if(!f)return;let i=st.querySelector("img");if(!i){i=el("img");i.alt="Your photo";st.insertBefore(i,g);st.querySelector(".face").style.display="none"}URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(f)};
+$("#ask").onclick=()=>wa(`Hi ${C.name}, I like the ${name} frame (${shape}). Is it available?`);
+function render(){$("#list").replaceChildren(...C.frames.filter(f=>lens[f.shape]).map(f=>{const c=el("article","","card"),b=el("button","Try on","btn");c.innerHTML=`<svg viewBox="0 0 240 90" aria-hidden="true">${specs(f.shape,"#10131a")}</svg>`;c.append(el("h3",f.name),el("p","₹"+num(f.price)),b);b.onclick=()=>{shape=f.shape;name=f.name;draw();location.hash="tryon"};return c}))}
+const chart=$("#chart"),fb=$("#focus"),focus=on=>{chart.classList.toggle("blur",!on);fb.setAttribute("aria-pressed",on);fb.textContent=on?"Take glasses off":"Put glasses on"};
+fb.onclick=()=>focus(chart.classList.contains("blur"));setTimeout(()=>focus(true),1600);
+$("#anti").onclick=e=>{const on=e.target.getAttribute("aria-pressed")!=="true";e.target.setAttribute("aria-pressed",on);$("#glare").style.display=on?"none":""};
+$("#sun").oninput=e=>$("#tint").setAttribute("opacity",e.target.value/140);
+const home=()=>document.body.classList.toggle("home",!location.hash||location.hash==="#home");addEventListener("hashchange",home);home();
+const d=new Date();$("#date").min=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$("#form").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);wa(`Hi ${C.name}, I'd like an eye test on ${f.get("date")}. Name: ${f.get("who")}`)};
+render();draw();sheet(C.sheetCsv,"frames","name");route();</script></body></html>
